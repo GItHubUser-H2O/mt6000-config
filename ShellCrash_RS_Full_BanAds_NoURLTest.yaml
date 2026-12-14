@@ -1,0 +1,222 @@
+#ShellCrash-ruleset 全分组规则+去广告 For mihomo By Maozai 260111
+
+#此版本为Maozai根据ACL4SSR规则修改优化而来，尽量在保持原有的基础上进行优化。
+#数据源采用了DustinWin/ruleset_geodata和MetaCubeX/meta-rules-dat两个开源项目的规则，感谢原作者的辛勤付出。
+
+#请在充分理解代码其原理及可能产生的副作用后再进行修改，否则可能导致功能异常
+#参考资料：https://wiki.metacubex.one/config/ & https://sing-box.sagernet.org/zh/configuration/
+
+#代理组
+proxy-groups:
+  - {name: 🚀 节点选择, type: select, proxies: [🛠️ 手动切换, 🎯 本地直连, {providers_tags}]}
+  - {name: 🛠️ 手动切换, type: select, include-all: true, proxies: [🎯 本地直连, {providers_tags}]}
+  #
+  - {name: 🤖 AI 平台, type: select, proxies: [🚀 节点选择, 🎯 本地直连, 🛠️ 手动切换, {providers_tags}]}
+  - {name: 🎬 奈飞视频, type: select, proxies: [🚀 节点选择, 🎯 本地直连, 🛠️ 手动切换, {providers_tags}]}
+  - {name: ▶️ 油管视频, type: select, proxies: [🚀 节点选择, 🎯 本地直连, 🛠️ 手动切换, {providers_tags}]}
+  - {name: 📢 谷歌推送, type: select, proxies: [🚀 节点选择, 🎯 本地直连, 🛠️ 手动切换, {providers_tags}]}
+  - {name: 📲 电报消息, type: select, proxies: [🚀 节点选择, 🎯 本地直连, 🛠️ 手动切换, {providers_tags}]}
+  - {name: 🌍 国际媒体, type: select, proxies: [🚀 节点选择, 🎯 本地直连, 🛠️ 手动切换, {providers_tags}]}
+  - {name: 🌐 国际流量, type: select, proxies: [🚀 节点选择, 🎯 本地直连, 🛠️ 手动切换, {providers_tags}]}
+  - {name: 🎮 外服游戏, type: select, proxies: [🚀 节点选择, 🎯 本地直连, 🛠️ 手动切换, {providers_tags}]}
+
+  - {name: 🕹 国服游戏, type: select, proxies: [🎯 本地直连, 🚀 节点选择, 🛠️ 手动切换, {providers_tags}]}
+  - {name: 🦾 Steam平台, type: select, proxies: [🎯 本地直连, 🚀 节点选择, 🛠️ 手动切换, {providers_tags}]}
+  - {name: 🪟 微软服务, type: select, proxies: [🎯 本地直连, 🚀 节点选择, 🛠️ 手动切换, {providers_tags}]}
+  - {name: 🍎 苹果服务, type: select, proxies: [🎯 本地直连, 🚀 节点选择, 🛠️ 手动切换, {providers_tags}]}
+  - {name: 🇬 谷歌服务, type: select, proxies: [🎯 本地直连, 🚀 节点选择, 🛠️ 手动切换, {providers_tags}]}
+  - {name: 📈 网络测速, type: select, proxies: [🎯 本地直连, 🚀 节点选择, 🛠️ 手动切换, {providers_tags}]}
+  - {name: ↔️ 直连软件, type: select, proxies: [🎯 本地直连, 🚀 节点选择, 🛠️ 手动切换, {providers_tags}]}
+  - {name: 🀄️ 国内流量, type: select, proxies: [🎯 本地直连, 🚀 节点选择, 🛠️ 手动切换, {providers_tags}]}
+
+  - {name: 🐟 漏网之鱼, type: select, proxies: [🚀 节点选择, 🎯 本地直连, 🛠️ 手动切换, {providers_tags}]}
+
+  - {name: 🛑 广告拦截, type: select, proxies: [🔴 拦截, 🟢 放行]}
+  - {name: 🔒 私有网络, type: select, proxies: [DIRECT], hidden: true}
+  - {name: 🔴 拦截, type: select, proxies: [REJECT], hidden: true}
+  - {name: 🟢 放行, type: select, proxies: [PASS], hidden: true}
+  - {name: 🎯 本地直连, type: select, proxies: [DIRECT], hidden: true}
+
+
+
+#规则提供者（更新mrs格式）
+rule-providers:
+  ai:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/ai.mrs"
+  youtube:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/youtube.mrs"
+  netflix:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/netflix.mrs"
+  telegramip:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: ipcidr
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/telegramip.mrs"
+  applications:
+    type: http
+    format: text
+    interval: 86400
+    behavior: classical
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/applications.list"
+  private:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/private.mrs"
+  privateip:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: ipcidr
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/privateip.mrs"
+  networktest:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/networktest.mrs"
+  apple-cn:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/apple-cn.mrs"
+  google-cn:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/google-cn.mrs"
+  googlefcm:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/googlefcm.mrs"
+  steamcn:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/steam@cn.mrs"
+  microsoft-cn:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/microsoft-cn.mrs"
+  games-cn:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/games-cn.mrs"
+  games:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/games.mrs"
+  mediaip:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: ipcidr
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/mediaip.mrs"
+  media:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/media.mrs"
+  cnip:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: ipcidr
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/cnip.mrs"
+  proxy:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/proxy.mrs"
+  cn:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/cn.mrs"
+  ads:
+    type: http
+    format: mrs
+    interval: 86400
+    behavior: domain
+    proxy: DIRECT
+    url: "https://testingcf.jsdelivr.net/gh/DustinWin/ruleset_geodata@mihomo-ruleset/ads.mrs"
+
+#规则顺序
+rules:
+  - DOMAIN-SUFFIX,captive.apple.com,🍎 苹果服务
+  - DOMAIN-SUFFIX,kamo.teracloud.jp,🀄️ 国内流量
+
+  - RULE-SET,privateip,🔒 私有网络,no-resolve
+  - RULE-SET,private,🔒 私有网络
+  - RULE-SET,telegramip,📲 电报消息,no-resolve
+  - RULE-SET,ads,🛑 广告拦截
+
+  - RULE-SET,networktest,📈 网络测速
+  - RULE-SET,applications,↔️ 直连软件
+  - RULE-SET,apple-cn,🍎 苹果服务
+  - RULE-SET,microsoft-cn,🪟 微软服务
+  - RULE-SET,google-cn,🇬 谷歌服务
+  - RULE-SET,steamcn,🦾 Steam平台
+  - RULE-SET,games-cn,🕹 国服游戏
+
+  - RULE-SET,googlefcm,📢 谷歌推送
+  - RULE-SET,netflix,🎬 奈飞视频
+  - RULE-SET,youtube,▶️ 油管视频
+  - RULE-SET,ai,🤖 AI 平台
+  - RULE-SET,media,🌍 国际媒体
+  - RULE-SET,games,🎮 外服游戏
+
+  - RULE-SET,proxy,🌐 国际流量
+  - RULE-SET,cn,🀄️ 国内流量
+  - RULE-SET,mediaip,🌍 国际媒体
+  - RULE-SET,cnip,🀄️ 国内流量
+
+  - MATCH,🐟 漏网之鱼
